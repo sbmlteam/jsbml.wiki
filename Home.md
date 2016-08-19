@@ -165,7 +165,24 @@ Remember that `ValidationConstraints` are cached and therefore the same `Validat
 You should also prevent to use the level/version values from the validation target. Use the values of the `ValidationContext` instead. This will help to provide easy compatibility checks.
 If you need to share information between constraints you could use the `HashMap` of the context. This `HashMap` will be cleared by default if the user calls `validate(Object o)`. If you want to keep the data in the `HashMap` you could use `validate(Object o, boolean clearHashMap)` instead, but beware that this could lead to undefined behaviors if the context had performed a validation before. In recursive validation the `HashMap` is NOT cleared when the context heads over to the next child.
 
-###Adding Error Objects
+###Creating SBMLError objects
+If you want to provide feedback to the user what went wrong during the validation a `SBMLError` object could be very helpful. Since it's the goal of libSBML and JSBML to share their resources, the informations about an error are stored in a JSON file. This file is actually just a big Dictionary/HashMap, with the (numeric) error code as key for the information. 
+
+```javascript
+{
+// some entries
+"80501": {
+        "Category": "Modeling practice", 
+        "DefaultSeverity": "warning", 
+        "Message": "As a principle of best modeling practice, the size of a <compartment> should be set to a value rather than be left undefined. Doing so improves the portability of models between different simulation and analysis systems, and helps make it easier to detect potential errors in models.\n", 
+        "Package": "core", 
+        "SeverityL1V1": "na", 
+        "SeverityL1V2": "na", 
+        "ShortMessage": "It's best to define a size for every compartment in a model"
+    }, 
+   // other entries
+}
+```
 - Stored in JSON
 - One big Dictionary/HashMap. ErrorCode as String is key for Entry
 - Entry is again Dic/HashMap. Has following attributes:
