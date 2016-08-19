@@ -73,25 +73,7 @@ When the `ConstraintFactory` is looking for `ConstraintDeclaration`s it's actual
 
 Because of these restriction there always can be only ONE `ConstraintDeclaration` per class. The easiest way to obtain a `ConstraintDeclaration` is to call `AbstractConstraintDeclaration.getInstance(className)` where className is the simple name of a class (like "Species", "Compartment", etc.). The `AbstractConstraintDeclaration` caches already found declarations and the names of the classes for which no declaration was found.
 
-- Looking for ConstraintDeclaration
-  * Must be in package
-  * Must be named like class and ends with 'Constraints'
-  * Must be assignable to ConstraintDeclaration
-- AbstractConstraintDeclaration:
-  * provides most functions
-     + You only have to take care about which constraints should be loaded 
-     + and how each of the constraints will work
-     + Creates automatically ConstraintGroups and ignores non existing constraints
-     + Groups have always at least one member
-  * uses Reflection to find constraint declaration
-     + Caches found classes and remembers not existing classes
-  * Caches constraints
-     + Key = className + ErrorCode
-     + Two constraints with same ErrorCode but different targets are possible
-
-- TreeNodeConstraints
-  * Has special constraint which points the context to every child
-  * The constraint does nothing if recursive validation is disabled
+The `AbstractConstraintDeclaration` also caches the constraints to reuse and share them. The key for which a constraint will be stored is a combination between the name of the class for which the constraint applies and his error code (The constraint for the `Species` class with error code CORE_20601 will be stored in "Species20601", because the CORE error codes have a offset of 0). This makes it possible to have a constraint with the same error code for different classes, which is in some cases necessary. To avoid caching you could use negative error codes.
 
 ###Add Constraints
 The `AbstractConstraintDeclaration` is also a good point to start when you want to create your own constraints. It already provides a implementation of the most functions. It's only necessary to implement three functions on your own. The following example will demonstrate how you could create your constraints for `MyClass`:
@@ -140,7 +122,7 @@ public class MyClassConstraints extends AbstractConstraintDeclaration {
      case TreeNodeChangeListener.size:
         set.add(CORE_10200);
      case "name":
-        set.add(CORE_102004);
+        set.add(CORE_10204);
      }
    }
 
@@ -174,15 +156,14 @@ public class MyClassConstraints extends AbstractConstraintDeclaration {
 }
 ´´´
 
-- 
+1. Use this method to insert all the required error codes into the set. You should use the level, version and category input to select the right codes. The official error codes are implemented as constants in the `SBMLErrorCodes` interface. Because this interface is already implemented in AbstractConstraintDeclaration you could use these constant without putting the class name in front. If the factory should load constraints for multiple check categories, it will use the same set to collect the error codes for the class. But because a set can't contain doubled values it's unnecessary to check if a value is already present. If the set has at least one member, the factory will create a `ConstraintGroup` which contains all the constraints.
 
-- Create ConstraintDeclaration
-  * Remember naming convention and package
-  * Should extending AbstractConstraintDeclaration
-- Collect ErrorCodes
-- Provide ValidationFunctions
-- Use level/version of context
-- Remember that's cached
+2. This method is for attribute validation. In this method you should only add error codes to a set which refers to an error (not a warning) in the given level/version. It's best to collect every constraint which depends in some way from the attribute.
+
+3. Here is the real logic behind the constraints. You should provide one `ValidationFunction` for every error code you add in one of the methods from above. If this method returns `null` the constraint will be ignored. 
+Remember that `ValidationConstraints` are cached and therefore the same `ValidationFunction` could be called several times. That means if you use additional data structures like sets or lists in your function, remember to clear them.
+You should also prevent to use the level/version values from the validation target. Use the values of the `ValidationContext` instead. This will help to provide easy compatibility checks.
+If you need to share information between constraints you could use the `HashMap` of the context. This `HashMap` will be cleared by default if the user calls `validate(Object o)`. If you want to keep the data in the `HashMap` you could use `validate(Object o, boolean clearHashMap)` instead, but beware that this could lead to undefined behaviors if the context had performed a validation before. In recursive validation the `HashMap` is NOT cleared when the context heads over to the next child.
 
 ###Adding Error Objects
 - Stored in JSON
