@@ -1,7 +1,9 @@
 #JSBML Developer Wiki
+=====================
 
 ##Offline Validation
-The offline validator is a alternative way to validate you document against the specifications of SBML. As the name will suggest it doesn't need internet connection.
+--------------------
+The offline validator is a alternative way to validate a document against the specifications of SBML. As the name will suggest it doesn't need internet connection.
 
 ###How it's work
 One of the most important classes of the offline validator is the `ValidationContext`. In the best case, this should be the only class the user will ever need. To reduce overhead, this class is also designed to be reusable.
@@ -28,6 +30,34 @@ Be aware, that multiple calls of `loadConstraint(*)` or `loadConstraintForAttrib
 3. This function call triggers the validation. While loading constraints, the context remembers the root class for which the constraints were loaded. Before the validation starts, the context checks if the given object is assignable to the constraint type, if not the validation will return false and print a message to the console. If this test is passed, the `HashMap` of the context will be cleared and context calls the `check(*)` method of the root constraint after checking for `null`. If the root constraint is null, no rules exist and therefore the object must be valid.
 
 ### Take control of the validation
+The steps above perform a really simple validation, which only gives a quick result. If the `validate(*)` method returns `false` you couldn't say how many or which constraints are broken.
+If you want to have more informations about the validation process you could add a `ValidationListener` to a context. A context can have unlimited amount of these listeners. Each of them has two methods, one of them will be triggered before a constraint will be validated and one afterwards. The second method also gets the result of this constraint (`true` if everything is fine, `false` otherwise). This informations in combination with the error codes of the constraints could be used to retrieve more information about a broken constraint.
+Notice that a `ConstraintGroup` will return `false` if at least one of their child constraints is broken. You can recognize a ConstraintGroup either by checking the class of the constraint or by comparing the error code:
+```java
+class ValidationLogger implements ValidationListener {
+
+   public void willValidate(ValidationContext ctx, AnyConstraint<?> c, Object o) {
+      
+      // using the instanceof operator to filter out groups
+      if (c instanceof ConstraintGroup){
+         system.out.println("enter group");
+      }
+   }
+
+   public void didValidate(ValidationContext ctx, AnyConstraint<?> c, Object o, boolean success) {
+      if (c.getErrorCode == CoreSpecialErrorCodes.ID_GROUP) {
+          system.out.println("leave group");
+      }
+      else 
+      {
+          if (!success)
+          {
+             system.out.println("constraint " + c.getErrorCode() + " was broken!");
+          }
+      }
+   }
+}
+```
 
 ### How constraints are loaded
 
