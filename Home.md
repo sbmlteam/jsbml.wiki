@@ -195,4 +195,7 @@ As you can see, the object which is stored behind the error code is again a Dict
 - "SeverityL$xV$y" If the error has different severities in some level and versions of SBML, they get a own entry. The key to this (optional) entry is build by replacing $x with the level and $y with the version of SBML you want to use.
 - "ShortMessage" is a shorter and simpler description for this error.
 
+In the offline validator package there is also a `SBMLFactory` class which loads and caches the .json-file and could try to create a `SBMLError` object for a given error code. This should be the preferred way to create `SBMLError` objects for the official error codes.
 
+###Validation For SBML Packages
+There's no additional setup needed to validate objects which are declared in a different SBML package (or in a custom project). the recursive validation will hit these objects as well, if one of the other JSBML objects returns them as child of there `TreeNode`. You could create your own `ConstraintDeclaration` in a separated project as long you follow the guide lines above.
