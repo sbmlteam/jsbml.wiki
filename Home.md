@@ -3,6 +3,48 @@
 ##Offline Validation
 The offline validator is a alternative way to validate a document against the specifications of SBML. As the name will suggest it doesn't need internet connection.
 
+### Quick Tour
+This is a short description of the most important classes in the offline validator package:
+#### Actors
+- `ValidationContext`
+   + Loads constraints
+   + Starts validation
+   + Unlimited `ValidationListener`s can be added
+- `ValidationListener`
+   + Interface
+   + Used to rack validation in real time
+- `LoggingValidationContext`
+   + Subclass of `ValidationContext`
+   + Implements `ValidationListener`
+   + Creates a `SBMLErrorLog` during validation
+#### Constraints
+- `AnyConstraint<T>`
+   + Generic interface for all constraints
+   + Generic types indicates which class this constraint can validate
+   + Constraints uses [composite pattern](https://en.wikipedia.org/wiki/Composite_pattern)
+- `ConstraintGroup<T>`
+   + Contains list of `AnyConstraint<?>`
+   + Children always `!= null`
+- `ValidationConstraint<T>`
+   + Basic constraint
+   + Uses a `ValidationFunction<T>` to perform a check
+- `ValidationFunction<T>`
+   + Functional interface
+   + Used to create a `ValidationConstraint<T>`
+
+#### Factories
+- `ConstraintFactory`
+   + Singleton
+   + Collects constraints
+   + Looks for `ConstraintDeclaration`
+- `ConstraintDeclaration` / `AbstractConstraintDeclaration`
+   + Used to define constraints for a class
+   + Contains the actual logic for constraints
+   + One per class
+- `SBMLFactory`
+   + Creates `SBMLError` objects from .json
+
+
 ###How it's work
 One of the most important classes of the offline validator is the `ValidationContext`. In the best case, this should be the only class the user will ever need. To reduce overhead, this class is also designed to be reusable.
 
