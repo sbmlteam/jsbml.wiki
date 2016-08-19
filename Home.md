@@ -62,22 +62,17 @@ class ValidationLogger implements ValidationListener {
 
 JSBML already provides a context which also creates `SBMLError`s for broken constraints and collects them in a `SBMLErrorLog`. This context is called `LoggingValidationContext` which is a subclass of `ValidationContext` that also implements the `ValidationListener` interface and listens to itself.
 
-By default the context only enables the check category `GENERAL_CONSISTENCY` which contains the most constraints and provide a solid base. To enable advanced constraints you can add more check categories to the context. After enabling/disabling new categories the constraints must be reloaded.
-
-
+By default the context only enables the check category `GENERAL_CONSISTENCY` which contains the most constraints and provide a solid base. To load additional constraints you can add more check categories to the context. After enabling/disabling new categories the constraints must be reloaded to take effect.
 
 
 ### How constraints are loaded
+When the `ConstraintFactory` is looking for `ConstraintDeclaration`s it's actually using java reflection to find these classes. A `ConstraintDeclaration` must be follow these rules to be recognized:
+* Has package 'org.sbml.jsbml.validator.offline.constraints'
+* Implements the `ConstraintDeclaration` interface
+* Follows naming convention: className + "Constraints" (e.g. constraints for `Species` must be declared in `SpeciesConstraints`)
 
-- ValidationContext:
-  * Most important class for user
-  * Should do all the work and easy to use
-  * Should be reusable
-  * Has a HashMap to store additional data
-     + Cleared before validation starts
-- Context calls the factory to get constraints
-  * Factory checks class hierarchy and is looking for ConstraintDeclarations
-  * Remember already visited classes to avoid double constraints
+Because of these restriction there always can be only ONE `ConstraintDeclaration` per class. The easiest way to obtain a `ConstraintDeclaration` is to call `AbstractConstraintDeclaration.getInstance(className)` where className is the simple name of a class (like "Species", "Compartment", etc.). The `AbstractConstraintDeclaration` caches already found declarations and the names of the classes for which no declaration was found.
+
 - Looking for ConstraintDeclaration
   * Must be in package
   * Must be named like class and ends with 'Constraints'
@@ -99,6 +94,88 @@ By default the context only enables the check category `GENERAL_CONSISTENCY` whi
   * The constraint does nothing if recursive validation is disabled
 
 ###Add Constraints
+The `AbstractConstraintDeclaration` is also a good point to start when you want to create your own constraints. It already provides a implementation of the most functions. It's only necessary to implement three functions on your own. The following example will demonstrate how you could create your constraints for `MyClass`:
+
+´´´java
+// Be sure to use this package, otherwise the ConstraintFactory won’t find your constraints.
+package org.sbml.jsbml.validator.offline.constraints;
+
+// This class will contain the constraints for a MyClass object
+public class MyClassConstraints extends AbstractConstraintDeclaration {
+
+   // 1. Add your error codes to the set. Use the level, version and category parameter
+   //    to select which error codes are needed.
+   @Override
+   public void addErrorCodesForCheck(Set<Integer> set, int level, int version, CHECK_CATEGORY category) {
+      switch (category) {
+      case GENERAL_CONSISTENCY:
+          if (level > 1)
+          {
+             // All official SBML error codes a hard coded in the SBMLErrorCodes interface
+             set.add(CORE_10200);
+          }
+          
+          // a small helper function
+          addRange(set, CORE_10203, CORE_10208);
+      break;
+      case IDENTIFIER_CONSISTENCY:
+      break;
+      case MATHML_CONSISTENCY:
+      break;
+      case MODELING_PRACTICE:
+      break;
+      case OVERDETERMINED_MODEL:
+      break;
+      case SBO_CONSISTENCY:
+      break;
+      case UNITS_CONSISTENCY:
+      break;
+    }
+   }
+
+   // 2. Nearly the same as before, but this time you're looking just for a single attribute.
+   @Override
+   public void addErrorCodesForAttribute(Set<Integer> set, int level, int version, String attributeName) {
+     switch (attributeName){
+     case TreeNodeChangeListener.size:
+        set.add(CORE_10200);
+     case "name":
+        set.add(CORE_102004);
+     }
+   }
+
+   // 3. Here you provide the actual logic behind the constraints
+   @Override
+   public ValidationFunction<?> getValidationFunction(int errorCode) {
+     ValidationFunction<MyClass> func = null;
+
+     switch (errorCode) {
+     case CORE_10200:
+        func = new ValidationFunction<MyClass>() {
+        
+           public boolean check(ValidationContext ctx, MyClass myObject) {
+           
+               // Always use the level and version of the context and never the values from the object.
+               // This will make compatibility checks very easy
+               if (ctx.getLevel() > 1)
+               {
+                   return myObject.isSetName();
+               }
+ 
+               return myObject.isSetName() && myObject.isNameUppercase();
+           }
+     };
+     break;
+     
+     // other cases...
+    }
+
+    return func;
+}
+´´´
+
+- 
+
 - Create ConstraintDeclaration
   * Remember naming convention and package
   * Should extending AbstractConstraintDeclaration
