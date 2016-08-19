@@ -8,7 +8,7 @@ One of the most important classes of the offline validator is the `ValidationCon
 
 This his how you setup a validation context:
 
-```language=java
+```java
 // Obtain a new instance
 ValidationContext ctx = new ValidationContext();
 
