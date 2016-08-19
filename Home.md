@@ -23,7 +23,13 @@ Notice that the `ValidationContext` is capable to validate EVERY class, as long 
 Let's see what these lines of code really do:
 
 1. This is a simple constructor call, nothing special here. The result is a default `ValidationContext` with has recursive validation turned on and only loads the constraints for the [General SBML Consistency Issues](http://sbml.org/Facilities/Documentation/Error_Categories#General)
-2. Test
+2. Here's the real magic behind the validator. The first thing the context does is to obtain the shared instance of the `ConstraintFactory`. The factory now checks every superclass and interface of the given class and tries to find a `ConstraintDeclaration`. To avoid double checking, the factory remembers already visited classes.
+Be aware, that multiple calls of `loadConstraint(*)` or `loadConstraintForAttribute(*)` will override each other. There can always be only one set of constraints in a context.
+3. This function call triggers the validation. While loading constraints, the context remembers the root class for which the constraints were loaded. Before the validation starts, the context checks if the given object is assignable to the constraint type, if not the validation will return false and print a message to the console. If this test is passed, the `HashMap` of the context will be cleared and context calls the `check(*)` method of the root constraint after checking for `null`. If the root constraint is null, no rules exist and therefore the object must be valid.
+
+### Take control of the validation
+
+### How constraints are loaded
 
 - ValidationContext:
   * Most important class for user
