@@ -8,15 +8,16 @@ One of the most important classes of the offline validator is the `ValidationCon
 
 This his how you setup a validation context:
 
-`// Obtain a new instance`
-`ValidationContext ctx = new ValidationContext();`
+```
+// Obtain a new instance
+ValidationContext ctx = new ValidationContext();
 
-`// Loading constraints to the context`
-`ctx.loadConstraints(MyClass.class);`
+// Loading constraints to the context
+ctx.loadConstraints(MyClass.class);
 
-`// Perform validation`
-`MyClass myObject = new MyClass();`
-`boolean isValid = ctx.validate(myObject);`
+// Perform validation
+MyClass myObject = new MyClass();
+boolean isValid = ctx.validate(myObject);```
 
 
 
