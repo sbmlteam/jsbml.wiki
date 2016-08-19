@@ -166,25 +166,33 @@ You should also prevent to use the level/version values from the validation targ
 If you need to share information between constraints you could use the `HashMap` of the context. This `HashMap` will be cleared by default if the user calls `validate(Object o)`. If you want to keep the data in the `HashMap` you could use `validate(Object o, boolean clearHashMap)` instead, but beware that this could lead to undefined behaviors if the context had performed a validation before. In recursive validation the `HashMap` is NOT cleared when the context heads over to the next child.
 
 ###Creating SBMLError objects
-If you want to provide feedback to the user what went wrong during the validation a `SBMLError` object could be very helpful. Since it's the goal of libSBML and JSBML to share their resources, the informations about an error are stored in a JSON file. This file is actually just a big Dictionary/HashMap, with the (numeric) error code as key for the information. 
+If you want to provide feedback to the user what went wrong during the validation a `SBMLError` object could be very helpful. Since it's the goal of libSBML and JSBML to share their resources, the informations about an error are stored in a JSON file. This file is actually just a big Dictionary/HashMap, with the (numeric) error code as key for the information. It's located in `core/resources/org/sbml/jsbml/resources/SBMLErrors.json`.
 
 ```javascript
 {
-// some entries
-"80501": {
-        "Category": "Modeling practice", 
-        "DefaultSeverity": "warning", 
-        "Message": "As a principle of best modeling practice, the size of a <compartment> should be set to a value rather than be left undefined. Doing so improves the portability of models between different simulation and analysis systems, and helps make it easier to detect potential errors in models.\n", 
-        "Package": "core", 
-        "SeverityL1V1": "na", 
-        "SeverityL1V2": "na", 
-        "ShortMessage": "It's best to define a size for every compartment in a model"
-    }, 
-   // other entries
+   // ...
+   "80501": {
+      "Category": "Modeling practice", 
+      "DefaultSeverity": "warning", 
+      "Message": "As a principle of best modeling practice, the size of a <compartment> should be set to a value rather than be left undefined. Doing so improves the portability of models between different simulation and analysis systems, and helps make it easier to detect potential errors in models.\n", 
+      "Package": "core", 
+      "SeverityL1V1": "na", 
+      "SeverityL1V2": "na", 
+      "ShortMessage": "It's best to define a size for every compartment in a model"
+   }, 
+   // ...
 }
 ```
-- Stored in JSON
-- One big Dictionary/HashMap. ErrorCode as String is key for Entry
-- Entry is again Dic/HashMap. Has following attributes:
-   + "NAME" = 
-- Example Structure
+
+As you can see, the object which is stored behind the error code is again a Dictionary/HashMap. Here is a explanation of the possible keys and how to interpret the value (note that every value is typed as `String`):
+- "Category" indicates to which check category the error belongs. For a full list of error codes and check categories visit [sbml.org](http://sbml.org/Facilities/Documentation/Error_Categories#General).
+- "DefaultSeverity" This gives you the severity the most level and version uses. There are three different possible values:
+   + "na" means it's nothing and the error can be ignored.
+   + "warning" means it won't make your element invalid, but there's something to improve.
+   + "error" means the element doesn't follow the SBML specifications and could probably cause trouble.
+- "Message" gives you a detailed description what is wrong with your element.
+- "Packages" indicates the SBML package the error belongs to. Packages was introduced in level 3, so this errors shouldn't be appear in a element with a level prior 3.
+- "SeverityL$xV$y" If the error has different severities in some level and versions of SBML, they get a own entry. The key to this (optional) entry is build by replacing $x with the level and $y with the version of SBML you want to use.
+- "ShortMessage" is a shorter and simpler description for this error.
+
+
