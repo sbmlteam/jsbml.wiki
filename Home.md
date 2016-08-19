@@ -6,21 +6,22 @@ The offline validator is a alternative way to validate you document against the 
 ###How it's work
 One of the most important classes of the offline validator is the `ValidationContext`. In the best case, this should be the only class the user will ever need. To reduce overhead, this class is also designed to be reusable.
 
-This his how you setup a validation context:
-
+This his how you setup a validation context and perform a simple validation:
 ```java
-// Obtain a new instance
+// 1. Obtain a new instance
 ValidationContext ctx = new ValidationContext();
 
-// Loading constraints to the context
+// 2. Loading constraints to the context
 ctx.loadConstraints(MyClass.class);
 
-// Perform validation
+// 3. Perform validation
 MyClass myObject = new MyClass();
 boolean isValid = ctx.validate(myObject);
 ```
 
-
+Notice that the ´ValidationContext` is capable to validate EVERY class, as long as at least one motherclass or interface provides constraints.
+Let's see what these lines of code really do:
+1. This is a simple constructor call, nothing special here. The result is a default `ValidationContext` with has recursive validation turned on and only loads the constraints for the [General SBML Consistency Issues](http://sbml.org/Facilities/Documentation/Error_Categories#General)
 
 - ValidationContext:
   * Most important class for user
