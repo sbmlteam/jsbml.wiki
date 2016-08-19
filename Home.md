@@ -46,15 +46,15 @@ class ValidationLogger implements ValidationListener {
    public void didValidate(ValidationContext ctx, AnyConstraint<?> c, Object o, boolean success) {
       // all ConstraintGroups share the same error code
       if (c.getErrorCode == CoreSpecialErrorCodes.ID_GROUP) {
-          system.out.println("leave group");
+         system.out.println("leave group");
       }
       else 
       {
-          // log a broken constraint
-          if (!success)
-          {
-             system.out.println("constraint " + c.getErrorCode() + " was broken!");
-          }
+         // log a broken constraint
+         if (!success)
+         {
+            system.out.println("constraint " + c.getErrorCode() + " was broken!");
+         }
       }
    }
 }
