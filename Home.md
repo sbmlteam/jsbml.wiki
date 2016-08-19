@@ -17,7 +17,8 @@ ctx.loadConstraints(MyClass.class);
 
 // Perform validation
 MyClass myObject = new MyClass();
-boolean isValid = ctx.validate(myObject);```
+boolean isValid = ctx.validate(myObject);
+```
 
 
 
