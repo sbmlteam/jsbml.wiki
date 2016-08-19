@@ -78,7 +78,7 @@ The `AbstractConstraintDeclaration` also caches the constraints to reuse and sha
 ###Add Constraints
 The `AbstractConstraintDeclaration` is also a good point to start when you want to create your own constraints. It already provides a implementation of the most functions. It's only necessary to implement three functions on your own. The following example will demonstrate how you could create your constraints for `MyClass`:
 
-´´´java
+```java
 // Be sure to use this package, otherwise the ConstraintFactory won’t find your constraints.
 package org.sbml.jsbml.validator.offline.constraints;
 
@@ -154,7 +154,7 @@ public class MyClassConstraints extends AbstractConstraintDeclaration {
 
     return func;
 }
-´´´
+```
 
 1. Use this method to insert all the required error codes into the set. You should use the level, version and category input to select the right codes. The official error codes are implemented as constants in the `SBMLErrorCodes` interface. Because this interface is already implemented in AbstractConstraintDeclaration you could use these constant without putting the class name in front. If the factory should load constraints for multiple check categories, it will use the same set to collect the error codes for the class. But because a set can't contain doubled values it's unnecessary to check if a value is already present. If the set has at least one member, the factory will create a `ConstraintGroup` which contains all the constraints.
 
