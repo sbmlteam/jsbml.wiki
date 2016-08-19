@@ -1,8 +1,6 @@
 #JSBML Developer Wiki
-=====================
 
 ##Offline Validation
---------------------
 The offline validator is a alternative way to validate a document against the specifications of SBML. As the name will suggest it doesn't need internet connection.
 
 ###How it's work
@@ -32,7 +30,8 @@ Be aware, that multiple calls of `loadConstraint(*)` or `loadConstraintForAttrib
 ### Take control of the validation
 The steps above perform a really simple validation, which only gives a quick result. If the `validate(*)` method returns `false` you couldn't say how many or which constraints are broken.
 If you want to have more informations about the validation process you could add a `ValidationListener` to a context. A context can have unlimited amount of these listeners. Each of them has two methods, one of them will be triggered before a constraint will be validated and one afterwards. The second method also gets the result of this constraint (`true` if everything is fine, `false` otherwise). This informations in combination with the error codes of the constraints could be used to retrieve more information about a broken constraint.
-Notice that a `ConstraintGroup` will return `false` if at least one of their child constraints is broken. You can recognize a ConstraintGroup either by checking the class of the constraint or by comparing the error code:
+
+Notice that a `ConstraintGroup` will return `false` if at least one of their child constraints is broken. You can recognize a `ConstraintGroup` either by checking the class of the constraint or by comparing the error code:
 ```java
 class ValidationLogger implements ValidationListener {
 
@@ -45,11 +44,13 @@ class ValidationLogger implements ValidationListener {
    }
 
    public void didValidate(ValidationContext ctx, AnyConstraint<?> c, Object o, boolean success) {
+      // all ConstraintGroups share the same error code
       if (c.getErrorCode == CoreSpecialErrorCodes.ID_GROUP) {
           system.out.println("leave group");
       }
       else 
       {
+          // log a broken constraint
           if (!success)
           {
              system.out.println("constraint " + c.getErrorCode() + " was broken!");
