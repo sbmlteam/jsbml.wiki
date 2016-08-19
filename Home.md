@@ -60,6 +60,13 @@ class ValidationLogger implements ValidationListener {
 }
 ```
 
+JSBML already provides a context which also creates `SBMLError`s for broken constraints and collects them in a `SBMLErrorLog`. This context is called `LoggingValidationContext` which is a subclass of `ValidationContext` that also implements the `ValidationListener` interface and listens to itself.
+
+By default the context only enables the check category `GENERAL_CONSISTENCY` which contains the most constraints and provide a solid base. To enable advanced constraints you can add more check categories to the context. After enabling/disabling new categories the constraints must be reloaded.
+
+
+
+
 ### How constraints are loaded
 
 - ValidationContext:
