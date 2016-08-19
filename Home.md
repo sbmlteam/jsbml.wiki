@@ -17,6 +17,7 @@ This is a short description of the most important classes in the offline validat
    + Subclass of `ValidationContext`
    + Implements `ValidationListener`
    + Creates a `SBMLErrorLog` during validation
+
 #### Constraints
 - `AnyConstraint<T>`
    + Generic interface for all constraints
