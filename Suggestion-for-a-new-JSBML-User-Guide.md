@@ -15,7 +15,7 @@ Providing an Eclipse (and text editor and command line) based introduction to re
 9.	advances features of JSBML: how to annotate a model, the filter method, ...
 10.	using JSBML in other programming languages than Java
 
-Frequently Asked Questions
+11. Frequently Asked Questions
 
 
 **General structure:**
