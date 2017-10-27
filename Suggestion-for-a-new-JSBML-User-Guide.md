@@ -4,7 +4,7 @@ Providing an Eclipse (and text editor and command line) based introduction to re
 
 **Content:**
   
-1. installing Java: obtaining JSBML, the exercises, and the solutions; installing and setting up Eclipse (the text editor and the command line)
+1. installing Java; obtaining JSBML, the exercises, and the solutions; installing and setting up Eclipse (the text editor and the command line)
 2. where to find information about JSBML packages, classes, methods … -> JSBML's Java API documentation; SBML.org
 3. a quick introduction to SBML
 4. reading an SBML document; get and isSet methods
