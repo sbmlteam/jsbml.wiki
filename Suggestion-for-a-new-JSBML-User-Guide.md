@@ -22,4 +22,4 @@ Providing an Eclipse (and text editor and command line) based introduction to re
    
 -	explanation of functions that are needed for a certain task (embedded in a descriptive text)
 -	using functions in an example
--	exercise and solution that uses this functions (-> Nico’s tutorial)
+-	exercise and solution that use this functions (-> Nico’s tutorial)
