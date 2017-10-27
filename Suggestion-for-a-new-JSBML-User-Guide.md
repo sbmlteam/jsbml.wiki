@@ -8,7 +8,9 @@ Content:
 5.	creating, manipulating and writing an SBML document; set and unset methods; TidySBMLWriter
 6.	math elements in JSBML
 7.	validating an SBML document
+
 8.	how to use the ModelBuilder
+
 9.	how to use JSBML in MATLAB
 10.	how to use JSBML in Python
 
