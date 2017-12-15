@@ -6,26 +6,26 @@ Number of constraints correctly validated: 222 out of 267, number of files corre
 Details of unimplemented or failing constraints:
 
 
-101xx General rules concerning basic XML requirements. Not implemented.
+- **101xx** General rules concerning basic XML requirements. Not implemented.
 
-102xx General rules for MathML content in SBML. Mostly not implemented, should be found when reading with warning
+- **102xx** General rules for MathML content in SBML. Mostly not implemented, should be found when reading with warning
 
-103xx General rules for identifiers. Not all implemented/adapted to L3V2.
+- **103xx** General rules for identifiers. Not all implemented/adapted to L3V2.
 
-104xx General rules for annotation elements. Not implemented.
+- **104xx** General rules for annotation elements. Not implemented.
 
-10501, 10514, 10523, 10541 General rules for units. Few failing files.
+- **10501, 10514, 10523, 10541** General rules for units. Few failing files.
 
-10601 A system of equations created from an SBML model must not be overdetermined. Not adapted to L3V2 with the new rateOf symbol.
+- **10601** A system of equations created from an SBML model must not be overdetermined. Not adapted to L3V2 with the new rateOf symbol.
 
-108xx General rules for notes elements. Not implemented.
+- **108xx** General rules for notes elements. Not implemented.
 
-202xx Rules for Model components. Started failing very recently, were working before.
+- **202xx** Rules for Model components. Started failing very recently, were working before.
 
-20507 One failing file reported to libsbml as potentially wrong: https://sourceforge.net/p/sbml/libsbml/454/
+- **20507** One failing file reported to libsbml as potentially wrong: https://sourceforge.net/p/sbml/libsbml/454/
 
-20912 Circular dependencies with rateOf. Not implemented.
+- **20912** Circular dependencies with rateOf. Not implemented.
 
-21006 Form of the constraint message content. Not implemented.
+- **21006** Form of the constraint message content. Not implemented.
 
 For L3 packages, qual and layout are mostly implemented. FBC and multi just started.
