@@ -20,8 +20,6 @@ Details of unimplemented or failing constraints:
 
 - **108xx** General rules for notes elements. Not implemented.
 
-- **202xx** Rules for Model components. Started failing very recently, were working before.
-
 - **20507** One failing file reported to libsbml as potentially wrong: https://sourceforge.net/p/sbml/libsbml/454/
 
 - **20912** Circular dependencies with rateOf. Not implemented.
