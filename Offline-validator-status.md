@@ -8,7 +8,7 @@ Details of unimplemented or failing constraints:
 
 - **101xx** General rules concerning basic XML requirements. Not implemented.
 
-- **102xx** General rules for MathML content in SBML. Mostly not implemented, should be found when reading with warning
+- **102xx** General rules for MathML content in SBML. Few failing files left and not adapted to L3V2, should be found when reading with warning.
 
 - **103xx** General rules for identifiers. Not all implemented/adapted to L3V2.
 
