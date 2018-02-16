@@ -1,12 +1,26 @@
-#JSBML Developer Wiki
+# JSBML Developer Wiki
 
-##Offline Validation
+## Offline Validation
 The offline validator is a alternative way to validate a document against the specifications of SBML. As the name will suggest it doesn't need internet connection.
 
+
+
 ### Quick Tour
-This is a short description of the most important classes in the offline validator package:
+
+Below is a short description of what happen during validation in plain English:
+* The user decide to [validate](http://sbml.org/Special/Software/JSBML/latest-stable/build/apidocs/org/sbml/jsbml/validator/offline/ValidationContext.html#validate-java.lang.Object-) a specific class, for example [SBMLDocument](http://sbml.org/Special/Software/JSBML/latest-stable/build/apidocs/org/sbml/jsbml/SBMLDocument.html). He can ask the validation to be recursive or not and select some [check categories](http://sbml.org/Special/Software/JSBML/latest-stable/build/apidocs/org/sbml/jsbml/validator/SBMLValidator.CHECK_CATEGORY.html) if he does not want to apply all of them.
+* Then the system try to find all the [ConstraintDeclaration](http://sbml.org/Special/Software/JSBML/latest-stable/build/apidocs/org/sbml/jsbml/validator/offline/constraints/ConstraintDeclaration.html) that exist for this class. Meaning, it will use [java reflection](https://docs.oracle.com/javase/tutorial/reflect/) to determines all classes that `SBMLDocument` extends or implements, then for each of those classes, it will try to find, in the classpath, a corresponding constraint declaration. For `SBMLDocument`, it will find `SBMLDocumentConstraints`, `SBaseConstraints` and `TreeNodeConstraints`.
+* For each of the `ConstraintDeclaration` classes, the system will ask them to give a list of error codes associated with `ValidationFunction` (with the help of the methods `addErrorCodesForCheck` and `getValidationFunction`).
+* The next step is the actual validation of the `SBMLDocument` instance. All [check](http://sbml.org/Special/Software/JSBML/latest-stable/build/apidocs/org/sbml/jsbml/validator/offline/constraints/ValidationFunction.html#check-org.sbml.jsbml.validator.offline.ValidationContext-T-) methods from all `ValidationFunction` are called, giving the `SBMLDocument` instance as second argument. If any method returns false, it means that the  associated validation rule failed and we build a nice error message to report the problem to the user.
+* Last step, if the user asked to do the validation recursively, we will use the [TreeNode](https://docs.oracle.com/javase/8/docs/api/index.html?javax/swing/tree/TreeNode.html) interface methods to get the list of children of the `SBMLDocument` instance and start the process from the start with each of them (this is done in the `TreeNodeConstraints` class).
+* When we have been through all the hierarchy of objects, the validation end and we report the list of errors to the user.
+  
+
+
+Below is a short description of the most important classes in the offline validator package:
+
 #### Actors
-- `ValidationContext`
+- [`ValidationContext`](http://sbml.org/Special/Software/JSBML/latest-stable/build/apidocs/org/sbml/jsbml/validator/offline/ValidationContext.html)
    + Loads constraints
    + Starts validation
    + Unlimited `ValidationListener`s can be added
@@ -46,7 +60,7 @@ This is a short description of the most important classes in the offline validat
    + Creates `SBMLError` objects from .json
 
 
-###How it's work
+### How it's work
 One of the most important classes of the offline validator is the `ValidationContext`. In the best case, this should be the only class the user will ever need. To reduce overhead, this class is also designed to be reusable.
 
 This his how you setup a validation context and perform a simple validation:
@@ -118,7 +132,7 @@ Because of these restriction there always can be only ONE `ConstraintDeclaration
 
 The `AbstractConstraintDeclaration` also caches the constraints to reuse and share them. The key for which a constraint will be stored is a combination between the name of the class for which the constraint applies and his error code (The constraint for the `Species` class with error code CORE_20601 will be stored in "Species20601", because the CORE error codes have a offset of 0). This makes it possible to have a constraint with the same error code for different classes, which is in some cases necessary. To avoid caching you could use negative error codes.
 
-###Add Constraints
+### Add Constraints
 The `AbstractConstraintDeclaration` is also a good point to start when you want to create your own constraints. It already provides a implementation of the most functions. It's only necessary to implement three functions on your own. The following example will demonstrate how you could create your constraints for `MyClass`:
 
 ```java
@@ -208,7 +222,7 @@ Remember that `ValidationConstraints` are cached and therefore the same `Validat
 You should also prevent to use the level/version values from the validation target. Use the values of the `ValidationContext` instead. This will help to provide easy compatibility checks.
 If you need to share information between constraints you could use the `HashMap` of the context. This `HashMap` will be cleared by default if the user calls `validate(Object o)`. If you want to keep the data in the `HashMap` you could use `validate(Object o, boolean clearHashMap)` instead, but beware that this could lead to undefined behaviors if the context had performed a validation before. In recursive validation the `HashMap` is NOT cleared when the context heads over to the next child.
 
-###Creating SBMLError objects
+### Creating SBMLError objects
 If you want to provide feedback to the user what went wrong during the validation a `SBMLError` object could be very helpful. Since it's the goal of libSBML and JSBML to share their resources, the informations about an error are stored in a JSON file. This file is actually just a big Dictionary/HashMap, with the (numeric) error code as key for the information. It's located in `core/resources/org/sbml/jsbml/resources/SBMLErrors.json`.
 
 ```javascript
@@ -240,5 +254,5 @@ As you can see, the object which is stored behind the error code is again a Dict
 
 In the offline validator package there is also a `SBMLFactory` class which loads and caches the .json-file and could try to create a `SBMLError` object for a given error code. This should be the preferred way to create `SBMLError` objects for the official error codes.
 
-###Validation For SBML Packages
+### Validation For SBML Packages
 There's no additional setup needed to validate objects which are declared in a different SBML package (or in a custom project). the recursive validation will hit these objects as well, if one of the other JSBML objects returns them as child of there `TreeNode`. You could create your own `ConstraintDeclaration` in a separated project as long you follow the guide lines above.
