@@ -12,9 +12,7 @@ Details of unimplemented or failing constraints:
 
 - **103xx** General rules for identifiers. Not all implemented/adapted to L3V2.
 
-- **104xx** General rules for annotation elements. Not implemented.
-
-- **10501, 10523** General rules for units. Few failing files.
+- **10501** General rules for units. Few failing files.
 
 - **10601** A system of equations created from an SBML model must not be overdetermined. Not adapted to L3V2 with the new rateOf symbol.
 
