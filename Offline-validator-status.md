@@ -14,12 +14,6 @@ Details of unimplemented or failing constraints:
 
 - **10501** General rules for units. Few failing files.
 
-- **10601** A system of equations created from an SBML model must not be overdetermined. Not adapted to L3V2 with the new rateOf symbol.
-
-- **108xx** General rules for notes elements. Not implemented.
-
-- **20912** Circular dependencies with rateOf. Not implemented.
-
-- **21006** Form of the constraint message content. Not implemented.
+- **10601, 20912** A system of equations created from an SBML model must not be overdetermined. Not adapted to L3V2 with the new rateOf symbol. Circular dependencies with rateOf not implemented.
 
 For L3 packages, qual and layout are mostly implemented. FBC and multi just started.
