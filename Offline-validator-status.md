@@ -10,7 +10,7 @@ Details of unimplemented or failing constraints:
 
 - **102xx** General rules for MathML content in SBML. Few failing files left and not adapted to L3V2, should be found when reading with warning.
 
-- **10309** Metaid with strange characters not considered valid (ex: "&#x0E94;&#x41;" or "ດA") (Number of files correctly validated: 106 out of 120).
+- **10309** Metaid with strange characters not considered valid (ex: "\&#x0E94;\&#x41;" or "ດA") (Number of files correctly validated: 106 out of 120).
 
 - **10501** The units of the expressions used as arguments to a function call should match the units expected
 for the arguments of that function. Few failing files (Number of files correctly validated: 146 out of 157).
