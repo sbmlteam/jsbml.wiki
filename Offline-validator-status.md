@@ -1,7 +1,6 @@
 We can consider the offline validator in beta stage at the moment. 
 
-Using the syntactic test cases produced by Lucian: syntactic-cases-2017-11-20
-Number of constraints correctly validated: 246 out of 267, number of files correctly validated: 5146 out of 5383
+When using the syntactic test cases produced by Lucian (syntactic-cases-2017-11-20) the number of constraints validated correctly was 246 out of 267 and the number of files validated correctly was 5146 out of 5383.
 
 Details of unimplemented or failing constraints:
 
@@ -10,7 +9,7 @@ Details of unimplemented or failing constraints:
 
 - **102xx** General rules for MathML content in SBML. Few failing files left and not adapted to L3V2, should be found when reading with warning.
 
-- **10309** Metaid with strange characters not considered valid (ex: "\&#x0E94;\&#x41;" or "ດA") (Number of files correctly validated: 106 out of 120).
+- **10309** Metaid with strange characters not considered valid (e.g.: "\&#x0E94;\&#x41;" or "ດA") (Number of files correctly validated: 106 out of 120).
 
 - **10501** The units of the expressions used as arguments to a function call should match the units expected
 for the arguments of that function. Few failing files (Number of files correctly validated: 146 out of 157).
