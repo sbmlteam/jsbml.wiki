@@ -1,6 +1,6 @@
 We can consider the offline validator in beta stage at the moment. 
 
-When using the syntactic test cases produced by Lucian (syntactic-cases-2017-11-20) the number of constraints validated correctly was 246 out of 267 and the number of files validated correctly was 5146 out of 5383.
+When using the syntactic test cases (syntactic-cases-2017-11-20) the number of constraints validated correctly was 246 out of 267 and the number of files validated correctly was 5146 out of 5383.
 
 Details of unimplemented or failing constraints:
 
