@@ -34,4 +34,8 @@ spatial-20800:spatial-20900 xml
 
 # running all l3v1 core test files
 10501:22804 l3v1
+
+# running all test from core and all packages
+10501:9999999 xml
+
 ```
